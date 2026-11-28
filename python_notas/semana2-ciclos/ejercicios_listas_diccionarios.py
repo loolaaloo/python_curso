@@ -125,4 +125,37 @@ def main6():
     calificación = alumnos.pop("toñito")
     print(calificación)
     print(alumnos)
-main6()
+#main6()
+
+#Ejercicio 10:
+
+def main10():
+    lista_compras = []
+    def main():
+        menu()
+    def menu():
+        while True:
+            print("""
+1) Agregar
+2) Quitar
+3) Ver lista
+4) Salir.
+            """)
+            eleccion = input("Seleccione una opción: ").strip().lower()
+            if eleccion == "1":
+                producto =input("Producto: ")
+                lista_compras.append(producto)
+            elif eleccion == "2":
+                producto = input("Producto a quitar: ")
+                if producto in lista_compras:
+                    lista_compras.remove(producto)
+                else:
+                    print("Opción inválida...")
+            elif eleccion == "3":
+                print(lista_compras)
+            elif eleccion == "4":
+                break
+            else:
+                print("Opción inválida...")
+    main()
+main10()
