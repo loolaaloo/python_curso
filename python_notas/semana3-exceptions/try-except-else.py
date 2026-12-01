@@ -24,7 +24,7 @@ def main1():
     except:
         print("x is no an integer...")
     print(f"x is equal to: {x}")
-main1()
+#main1()
 #Esto por lo que veo hace las cosas mas limpias, pero agrega un error al programa.
 #En caso de que NO sea un integer seguirá imprimiendo x.
 #Arroja NameError en el vídeo, sin embargo a mi me arroja UnboundLocalError.
@@ -37,3 +37,16 @@ main1()
 #Pero no es así. Cuando el usuario "entrega" algo que no es un entero, inmediatamente int arroja un error
 #esto sucede inmediatamente, por lo que x nunca llega a existir, sin embargo, el progama intenta imprimir esto
 #es decir imprimir una variable que no existe o no esta definida (NameError)
+
+#----------------Esto se resuelve con Else: --------------
+#Anteriormente usabamos else para decir "en caso de que nada de todo esto sea verdadero, haz esto".
+#Pero aquí tiene un uso diferente, lo podemos pensar como "si no hubo ningún error, entonces haz esto".
+#Por lo que podemos arreglar el código así:
+def main2():
+    try:
+        x = int(input("What´s x?: "))
+    except ValueError:
+        print("x is no an integer...")
+    else:       #en caso de que todo haya salido bien, entonces haz esto:
+        print(f"x is equal to: {x}")
+main2()
