@@ -47,6 +47,58 @@ def main2():
         x = int(input("What´s x?: "))
     except ValueError:
         print("x is no an integer...")
-    else:       #en caso de que todo haya salido bien, entonces haz esto:
-        print(f"x is equal to: {x}")
-main2()
+    else:       #en caso de que todo haya salido bien, entonces haz esto: es decir (más claro), en caso de que
+        print(f"x is equal to: {x}")    #no haya sucedido un error.
+#main2()
+
+#Algo importante que noté, tal vez obvio, pero lo anotaré, exception, no termina el programa
+#termina de ejeciutar su bloque de codigo y sigue a la siguente, en este caso como no hay másd
+#termina, pero eso no significa que haya terminado por culpa del exception.
+
+#Esto es muy útil para los ejercicios anteriormente realizados:
+#Pedirle al usuario enteros hasta que los escriba:
+def main3():
+    while True:
+        try:
+            x = int(input("What´s x?: "))
+        except ValueError:
+            print("x is no an integer...")
+        else:
+            break
+    print(f"x equals to {x}")
+#main3()
+
+#En el vídeo se hace una propuesta interesante, hace una funcion que fuerce al usuario a dar un "integer"
+#pero ademas la funcion con return te da en las manos el valor de el entero que dio el usuario.
+def main4():
+    def get_int():
+        while True:
+            try:
+                x = int(input("What´s x?: "))
+            except ValueError:
+                print("x is no an integer...")
+            else:
+                break
+        return x
+    def main():
+        x = get_int()
+        print(f"x equals to {x}")
+    main()
+#main4()
+#Aqui he aprendido algo nuevo, que return tambien funciona como break, rompe un loop y ademas devuelve un valor.
+#Por lo que se puede simplificar todavía más este código:
+def main5():
+    def get_int():
+        while True:
+            try:
+                x = int(input("What´s x?: "))
+            except ValueError:
+                print("x is no an integer...")
+            else:
+                return x
+    def main():
+        print(f"x equals to {get_int()}")
+    main()
+main5()
+
+#-------------- pass ----------------
