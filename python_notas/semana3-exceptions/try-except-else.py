@@ -99,6 +99,50 @@ def main5():
     def main():
         print(f"x equals to {get_int()}")
     main()
-main5()
+#main5()
 
 #-------------- pass ----------------
+#esta keyword nos permite realizar una operación nula, es util
+#cuando estamos escribiendo un codigo y definimos funiones que todavia no tienen
+#bloques de codigo, le colocamos pass y nos permite ejecutar el progamar y ver si funciona
+#en estos ejemplos nos sirve para simplemente no hacer nada cuando el usuario no ingresa
+#una entrada correcta, por lo que sigue pidiendo con try entradas validas:
+
+def main6():
+    def get_int():
+        while True:
+            try:
+                return int(input("What´s x?: "))
+            except ValueError:
+                pass
+    def main():
+        x= get_int()
+        print(f"x equals to {x}")
+    main()
+#main6()
+
+#Explicación de main6():  estamos creando una funcion que pide un entero y lo guarda en x
+#esta funcion pide infinitamente al usuario (while) con un try una entero que regresara a x
+#en caso de que sea error, pass, no hace nada y repite el while, puesto que el except
+#acaba de ejecutar us bloque de codigo y termina su utilidad, pero como hay un while
+#vuele a realizar el proceso otra vez.
+
+#Para finalizar el vídeo, el profesor utiliza este código que más adelante explciaremos:
+def main7():
+    def get_int(prompt):
+        while True:
+            try:
+                return int(input(prompt))
+            except ValueError:
+                pass
+    def main():
+        x = get_int("What´s x?: ")
+        print(f"x equals to: {x}")
+    main()
+main7()
+#funciona, pero ¿porqué?:
+"""
+Recuerda los parametros que se usan en los parentesis, en este caso "What´s x es un parametro que ocupa
+el lugar de la función get_int(prompt), se "sustituye" en prompt, de ahi en fuera es practicamente el mismo
+programa.
+"""
