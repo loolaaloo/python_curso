@@ -61,7 +61,59 @@ EJERCICIOS DE EXCEPCIONES
 """
 #Ejercicio 1:
 def main1():
+    def get_divisor_dividendo():
+        while True:
+            try:
+                divisor = int(input("Ingrese el divisor: "))
+                dividendo = int(input("Ingrese el dividendo: "))
+            except ValueError:
+                print("Eso no es un número...")
+            else:
+                return (divisor,dividendo)
+    def main():
+        try:
+            resultado = get_divisor_dividendo()
+            print(resultado[1]/resultado[0])
+        except ZeroDivisionError:
+            print("No se pude dividir por cero...")
+    main()
+#main1()
+#Este ejercicio lo compliqué un poco, sin embargo, la IA lo revisó y verifico que es correcto
+#e incluso mas completo, adjunto la versión sencilla:
+def main1_s():
+    def main():
+        try:
+            dividendo = int(input("Dividendo: "))
+            divisor = int(input("Divisor: "))
+            print(dividendo / divisor)
+        except ValueError:
+            print("Escribe solo números")
+        except ZeroDivisionError:
+            print("No se puede dividir entre cero")
+
+    main()
+#main1_s()
+
+#Ejercicio 2:
+def main2():
     while True:
-        int(input("Dame el divisor: "))
-        int(input("Dame el dividendo: "))
-        
+        try:
+            numero = int(input("Ingrese un número: "))
+        except ValueError:
+            print("Eso no es un número...")
+        else:
+            print(f"el número es: {numero}")
+            break
+#main2()
+#Hay otra manera de hacerlo:
+def main2_1():
+    while True:
+        try:
+            numero = int(input("Ingrese un número: "))
+            print(f"el número es: {numero}")
+            break
+        except ValueError:
+            print("Eso no es un número...")
+#main2_1()
+#Este funciona porque en caso de ser una entrada válida, ejecuta las siguentes líneas
+#que son imprimir el break, en caso de que marque error ejecuta el bloque de except
