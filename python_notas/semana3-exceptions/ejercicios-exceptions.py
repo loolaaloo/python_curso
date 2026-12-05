@@ -1,0 +1,67 @@
+#------------- Ejercicios excepciones -------------
+#Como en cada sección del curso, le pedí a la IA, ejercicios para practicar y reforzar los conocimientos
+"""
+EJERCICIOS DE EXCEPCIONES
+
+--- Calentamiento ---
+1. Pide dos números y muestra su división.
+   Si el segundo es 0, avisa "No se puede dividir entre cero".
+   Si escribe letras, avisa "Escribe solo números".
+   (Pista: dos except distintos, ZeroDivisionError y ValueError.)
+
+2. Pide un número entero y no te sueltes hasta que lo escriba bien.
+   Si escribe letras, muestra un aviso y vuelve a pedirlo.
+   Al final muestra el número.
+   (Pista: while True + try/except + break. Para salir del ciclo,
+   el break va en el try, o en el else, cuando todo salió bien.)
+
+3. Pide un índice del 0 al 4 y muestra el elemento de una lista
+   de 5 frutas. Maneja IndexError si el índice no existe
+   y ValueError si no escribe un número.
+
+--- Arreglar programas viejos ---
+4. Toma tu juego de adivinar el número. Haz que no se rompa
+   si escriben letras: debe avisar y volver a pedir, sin
+   contar ese intento.
+   (Pista: usa continue dentro del except.)
+
+5. Toma tu lista de la compra con menú. Agrega que la opción
+   "Quitar" no use if producto in lista, sino try/except
+   con ValueError. Compara las dos formas: ¿cuál te parece más clara?
+
+6. Toma tu tabla de multiplicar. Que no se rompa si escriben
+   letras, y que pida el número de nuevo.
+
+--- Diccionarios y KeyError ---
+7. Con un diccionario de alumnos y calificaciones, pide un nombre
+   y muestra su calificación con alumnos[nombre] (sin get).
+   Maneja KeyError para avisar "No existe".
+   Después compárala con la versión que usa get: ¿cuál prefieres?
+
+--- Reto final: calculadora con memoria ---
+8. Una calculadora con menú que se repite hasta elegir salir:
+
+   1) Sumar
+   2) Restar
+   3) Multiplicar
+   4) Dividir
+   5) Ver historial
+   6) Salir
+
+   - Cada operación pide dos números. Si escribe letras, avisa
+     y vuelve a pedirlos (sin salir del programa).
+   - Dividir entre cero muestra un aviso, sin romperse.
+   - Cada resultado correcto se guarda en una lista de historial,
+     con un texto como "5 + 3 = 8".
+   - Ver historial muestra todas las operaciones, o "Aún no hay
+     operaciones" si la lista está vacía.
+   - Una opción inválida avisa y regresa al menú.
+
+   Debe usar: while, if/elif o match, try/except, lista, funciones.
+"""
+#Ejercicio 1:
+def main1():
+    while True:
+        int(input("Dame el divisor: "))
+        int(input("Dame el dividendo: "))
+        
