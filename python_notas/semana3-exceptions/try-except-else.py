@@ -146,3 +146,18 @@ Recuerda los parametros que se usan en los parentesis, en este caso "What´s x e
 el lugar de la función get_int(prompt), se "sustituye" en prompt, de ahi en fuera es practicamente el mismo
 programa.
 """
+#------------- finally ----------
+#Es un bloque de código que se ejecuta siempre, ocurra un error o no.
+"""
+try:
+    numero = int(input("Número: "))
+    print(10 / numero)
+except ValueError:
+    print("Eso no es un número")
+except ZeroDivisionError:
+    print("No se puede dividir entre cero")
+finally:
+    print("Fin del programa")
+"""
+#Por ejemplo, si abres un archivo y algo falla a la mitad, 
+#finally garantiza que se cierre. Por eso lo vas a ver cuando llegues a archivos, que es un tema posterior del curso.
