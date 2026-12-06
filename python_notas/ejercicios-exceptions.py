@@ -1,0 +1,167 @@
+#------------- Ejercicios excepciones -------------
+#Como en cada sección del curso, le pedí a la IA, ejercicios para practicar y reforzar los conocimientos
+"""
+EJERCICIOS DE EXCEPCIONES
+
+--- Calentamiento ---
+1. Pide dos números y muestra su división.
+   Si el segundo es 0, avisa "No se puede dividir entre cero".
+   Si escribe letras, avisa "Escribe solo números".
+   (Pista: dos except distintos, ZeroDivisionError y ValueError.)
+
+2. Pide un número entero y no te sueltes hasta que lo escriba bien.
+   Si escribe letras, muestra un aviso y vuelve a pedirlo.
+   Al final muestra el número.
+   (Pista: while True + try/except + break. Para salir del ciclo,
+   el break va en el try, o en el else, cuando todo salió bien.)
+
+3. Pide un índice del 0 al 4 y muestra el elemento de una lista
+   de 5 frutas. Maneja IndexError si el índice no existe
+   y ValueError si no escribe un número.
+
+--- Arreglar programas viejos ---
+4. Toma tu juego de adivinar el número. Haz que no se rompa
+   si escriben letras: debe avisar y volver a pedir, sin
+   contar ese intento.
+   (Pista: usa continue dentro del except.)
+
+5. Toma tu lista de la compra con menú. Agrega que la opción
+   "Quitar" no use if producto in lista, sino try/except
+   con ValueError. Compara las dos formas: ¿cuál te parece más clara?
+
+6. Toma tu tabla de multiplicar. Que no se rompa si escriben
+   letras, y que pida el número de nuevo.
+
+--- Diccionarios y KeyError ---
+7. Con un diccionario de alumnos y calificaciones, pide un nombre
+   y muestra su calificación con alumnos[nombre] (sin get).
+   Maneja KeyError para avisar "No existe".
+   Después compárala con la versión que usa get: ¿cuál prefieres?
+
+--- Reto final: calculadora con memoria ---
+8. Una calculadora con menú que se repite hasta elegir salir:
+
+   1) Sumar
+   2) Restar
+   3) Multiplicar
+   4) Dividir
+   5) Ver historial
+   6) Salir
+
+   - Cada operación pide dos números. Si escribe letras, avisa
+     y vuelve a pedirlos (sin salir del programa).
+   - Dividir entre cero muestra un aviso, sin romperse.
+   - Cada resultado correcto se guarda en una lista de historial,
+     con un texto como "5 + 3 = 8".
+   - Ver historial muestra todas las operaciones, o "Aún no hay
+     operaciones" si la lista está vacía.
+   - Una opción inválida avisa y regresa al menú.
+
+   Debe usar: while, if/elif o match, try/except, lista, funciones.
+"""
+#Ejercicio 1:
+def main1():
+    def get_divisor_dividendo():
+        while True:
+            try:
+                divisor = int(input("Ingrese el divisor: "))
+                dividendo = int(input("Ingrese el dividendo: "))
+            except ValueError:
+                print("Eso no es un número...")
+            else:
+                return (divisor,dividendo)
+    def main():
+        try:
+            resultado = get_divisor_dividendo()
+            print(resultado[1]/resultado[0])
+        except ZeroDivisionError:
+            print("No se pude dividir por cero...")
+    main()
+#main1()
+#Este ejercicio lo compliqué un poco, sin embargo, la IA lo revisó y verifico que es correcto
+#e incluso mas completo, adjunto la versión sencilla:
+def main1_s():
+    def main():
+        try:
+            dividendo = int(input("Dividendo: "))
+            divisor = int(input("Divisor: "))
+            print(dividendo / divisor)
+        except ValueError:
+            print("Escribe solo números")
+        except ZeroDivisionError:
+            print("No se puede dividir entre cero")
+
+    main()
+#main1_s()
+
+#Ejercicio 2:
+def main2():
+    while True:
+        try:
+            numero = int(input("Ingrese un número: "))
+        except ValueError:
+            print("Eso no es un número...")
+        else:
+            print(f"el número es: {numero}")
+            break
+#main2()
+#Hay otra manera de hacerlo:
+def main2_1():
+    while True:
+        try:
+            numero = int(input("Ingrese un número: "))
+            print(f"el número es: {numero}")
+            break
+        except ValueError:
+            print("Eso no es un número...")
+#main2_1()
+#Este funciona porque en caso de ser una entrada válida, ejecuta las siguentes líneas
+#que son imprimir el break, en caso de que marque error ejecuta el bloque de except
+
+#Ejercicio 3:
+def main3():
+    lista_frutas=["limon", "sandia", "fresa", "manzana", "pera"]
+    while True:
+        try:
+            eleccion = int(input("Elija un índice 0-4: "))
+            print(lista_frutas[eleccion])
+            break
+        except ValueError:
+            print("No es un núermo...")
+        except IndexError:
+            print("Número inválido...")
+#main3()
+#aqui note algo imoprtante, porque intente poner:
+#else:
+#    print(lista_frutas[eleccion])
+#    break
+#y quitar el print-break del try,
+#pero guarda el numero en eleccion, y todo sale bien, el problema 
+#llega cuando va a imprimit la lista, pues esta fuera del rango,por 
+#eso impimir la lista debe ir el el try, por si pasa un error
+
+#Ejercicio 4:
+def main4():
+    import random
+    num_intentos = 0
+    lista=list(range(1,101))
+    eleccion = random.choice(lista)
+    print(eleccion)
+    while True:
+        try:
+            eleccion_usuario = int(input("Elije un número del 1-100: "))
+        except ValueError:
+            print("Solo números...")
+        else:
+            num_intentos += 1
+            if eleccion_usuario <= 0:
+                print("Fuera de rango...")
+            elif eleccion_usuario == eleccion:
+                print("¡Adivinaste!")
+                print(f"número de intentos: {num_intentos}")
+                break
+            elif eleccion_usuario < eleccion:
+                print("Más arriba...")
+            else:
+                print("Más abajo...")
+main4()
