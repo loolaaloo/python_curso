@@ -117,3 +117,51 @@ def main2_1():
 #main2_1()
 #Este funciona porque en caso de ser una entrada válida, ejecuta las siguentes líneas
 #que son imprimir el break, en caso de que marque error ejecuta el bloque de except
+
+#Ejercicio 3:
+def main3():
+    lista_frutas=["limon", "sandia", "fresa", "manzana", "pera"]
+    while True:
+        try:
+            eleccion = int(input("Elija un índice 0-4: "))
+            print(lista_frutas[eleccion])
+            break
+        except ValueError:
+            print("No es un núermo...")
+        except IndexError:
+            print("Número inválido...")
+#main3()
+#aqui note algo imoprtante, porque intente poner:
+#else:
+#    print(lista_frutas[eleccion])
+#    break
+#y quitar el print-break del try,
+#pero guarda el numero en eleccion, y todo sale bien, el problema 
+#llega cuando va a imprimit la lista, pues esta fuera del rango,por 
+#eso impimir la lista debe ir el el try, por si pasa un error
+
+#Ejercicio 4:
+def main4():
+    import random
+    num_intentos = 0
+    lista=list(range(1,101))
+    eleccion = random.choice(lista)
+    print(eleccion)
+    while True:
+        try:
+            eleccion_usuario = int(input("Elije un número del 1-100: "))
+        except ValueError:
+            print("Solo números...")
+        else:
+            num_intentos += 1
+            if eleccion_usuario <= 0:
+                print("Fuera de rango...")
+            elif eleccion_usuario == eleccion:
+                print("¡Adivinaste!")
+                print(f"número de intentos: {num_intentos}")
+                break
+            elif eleccion_usuario < eleccion:
+                print("Más arriba...")
+            else:
+                print("Más abajo...")
+main4()
