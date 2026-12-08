@@ -191,3 +191,35 @@ def main5():
         except ValueError:
             print("Opción inválida...")
 #main5()
+#Ha y una manera más limpia de hacer el 5 y por lo que comenta la IA
+#mas segura para cuando crezca el código, si llegase a suceder, claro:
+def main5_1():
+    lista = []
+    while True:
+        print("1)Agregar\n2)Quitar\n3)Ver lista\n4)Salir")
+        try:
+            opcion = int(input("Elija una opción:"))
+        except ValueError:
+            print("Opción inválida...")
+            continue
+        if opcion == 1:
+            producto = input("Ingrese el producto: ")
+            lista.append(producto)
+        elif opcion == 2:
+            producto = input("Ingrese el producto: ")
+            try:
+                lista.remove(producto)
+            except ValueError:
+                print("Producto no está en la lista")
+        elif opcion == 3:
+            print(lista)
+        elif opcion == 4:
+            break
+        else:
+            print("Opción inválida...")
+main5_1()
+#En este código queda más claro el uso de continue, no pasa a la siguente linea como pass
+#lo que hace es omitir todo lo que sigue del ciclo (while), una manera de interpretarlo:
+#"sigue al siguente paso del ciclo"... Salta todo el cuerpo del while.
+#Solo se pude usar dentro de ciclos (for y while).
+#El codigo queda mas limpio porque el try solo ocupa dos lineas y no todo el programa.
