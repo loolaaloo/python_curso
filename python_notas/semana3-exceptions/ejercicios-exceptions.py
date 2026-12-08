@@ -164,4 +164,30 @@ def main4():
                 print("Más arriba...")
             else:
                 print("Más abajo...")
-main4()
+#main4()
+
+#Ejercicio 5:
+def main5():
+    lista = []
+    while True:
+        print("1)Agregar\n2)Quitar\n3)Ver lista\n4)Salir")
+        try:
+            opcion = int(input("Elije una opcion: "))
+            if opcion == 1:
+                producto = input("Ingrese el producto: ")
+                lista.append(producto)
+            elif opcion == 2:
+                producto = input("Ingrese el producto: ")
+                try:
+                    lista.remove(producto)
+                except ValueError:
+                        print("Porducto no esta en la lista")
+            elif opcion == 3:
+                print(lista)
+            elif opcion == 4:
+                break
+            else:
+                print("Opción inválida...")
+        except ValueError:
+            print("Opción inválida...")
+#main5()
