@@ -217,9 +217,37 @@ def main5_1():
             break
         else:
             print("Opción inválida...")
-main5_1()
+#main5_1()
 #En este código queda más claro el uso de continue, no pasa a la siguente linea como pass
 #lo que hace es omitir todo lo que sigue del ciclo (while), una manera de interpretarlo:
 #"sigue al siguente paso del ciclo"... Salta todo el cuerpo del while.
 #Solo se pude usar dentro de ciclos (for y while).
 #El codigo queda mas limpio porque el try solo ocupa dos lineas y no todo el programa.
+
+#Ejercicio 6
+
+def main6():
+    def tabla_multiplicar():
+        while True:
+            try:
+                n = int(input("Ingrese un número: "))
+                tabla(n)
+                break
+            except ValueError:
+                print("solo números enteros...")
+
+    def tabla(numero):
+        for j in range(1,11):
+            print(f"{numero}*{j}={numero*j}")
+    def main():
+        while True:
+            tabla_multiplicar()
+            continuar = input("¿Deseas continuar con otro número?: ").strip().lower()
+            if continuar == "no":
+                break
+            elif continuar == "si":
+                pass
+            else:
+                print("opción inválida...")
+    main()
+main6()
