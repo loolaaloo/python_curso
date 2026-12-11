@@ -250,4 +250,24 @@ def main6():
             else:
                 print("opción inválida...")
     main()
-main6()
+#main6()
+
+#Ejercicio 7:
+def main7():
+    lista_alumnos = {"luis" : 10, 
+    "juan": 8, "pepe": 6, "juanito alcachofa": 7, "mariana": 10}
+    while True:
+        try:
+            nombre = input("Elije un estudiante...")
+            print(lista_alumnos[nombre])
+        except KeyError:
+            print("este estudiante no está en la lista...")
+#main7()
+#segunda versión:
+def main7_1():
+    lista_alumnos = {"luis" : 10, 
+    "juan": 8, "pepe": 6, "juanito alcachofa": 7, "mariana": 10}
+    while True:
+            nombre = input("Elije un estudiante...")
+            print(lista_alumnos.get(nombre, "este estudiante no está en la lista..."))
+#main7_1()
