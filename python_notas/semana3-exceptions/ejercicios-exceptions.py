@@ -278,30 +278,34 @@ def ret_final():
         historial=[]
         while True:
             print("1) Sumar \n2) Restar\n3) Multiplicar \n4) Dividir \n5) Ver historial \n6) Salir")
-            opcion = int(input("Elija una opción: "))
-            match opcion:
-                case 1:
-                    suma(historial)
-                case 2:
-                    resta(historial)
-                case 3:
-                    multiplicar(historial)
-                case 4:
-                    dividir(historial)
-                case 5:
-                    get_historial(historial)
-                case 6:
-                    print("Adiós :D")
-                    break
-                case _:
-                    print("opción inválida...")
+            try:
+                opcion = int(input("Elija una opción: "))
+            except ValueError:
+                print("Opción inválida...")
+            else:
+                match opcion:
+                    case 1:
+                        suma(historial)
+                    case 2:
+                        resta(historial)
+                    case 3:
+                        multiplicar(historial)
+                    case 4:
+                        dividir(historial)
+                    case 5:
+                        get_historial(historial)
+                    case 6:
+                        print("Adiós :D")
+                        break
+                    case _:
+                        print("Opción inválida...")
     def suma(historial):
         while True:
             try:
                 sumando_1 = int(input("Ingrese el primer sumando: "))
                 sumando_2 = int(input("Ingrese el segundo sumando: "))
             except ValueError:
-                print("Solo números... Intente de nuevo")
+                print("Solo números enteros... Intente de nuevo")
             else:
                 resultado = sumando_1 + sumando_2
                 historial.append(f"{sumando_1}+{sumando_2} = {resultado}")
@@ -313,24 +317,38 @@ def ret_final():
                 minuendo = int(input("Ingrese el minuendo: "))
                 sustraendo = int(input("Ingrese el sustraendo: "))
             except ValueError:
-                print("Solo números... Intente de nuevo")
+                print("Solo números enteros... Intente de nuevo")
             else:
                 resultado = minuendo - sustraendo
                 historial.append(f"{minuendo}-{sustraendo} = {resultado}")
                 print(f"Resultado: {resultado}")
                 break
     def multiplicar(historial):
-        multiplicando = int(input("Ingrese el multiplicando: "))
-        multiplicador = int(input("Ingrese el multiplicador: "))
-        resultado = multiplicando * multiplicador
-        historial.append(f"{multiplicando}+{multiplicador} = {resultado}")
-        print(f"Resultado: {resultado}")
+        while True:
+            try:
+                multiplicando = int(input("Ingrese el multiplicando: "))
+                multiplicador = int(input("Ingrese el multiplicador: "))
+            except ValueError:
+                print("Solo números enteros... Intente de nuevo")
+            else:
+                resultado = multiplicando * multiplicador
+                historial.append(f"{multiplicando}+{multiplicador} = {resultado}")
+                print(f"Resultado: {resultado}")
+                break
     def dividir(historial):
-        dividendo = int(input("Ingrese el dividendo: "))
-        divisor = int(input("Ingrese el divisor: "))
-        resultado = dividendo / divisor
-        historial.append(f"{dividendo} / {divisor} = {resultado}")
-        print(f"Resultado: {resultado}")
+        while True:
+            try:
+                dividendo = int(input("Ingrese el dividendo: "))
+                divisor = int(input("Ingrese el divisor: "))
+                resultado = dividendo / divisor
+            except ValueError:
+                print("Solo números enteros... Intente de nuevo")
+            except ZeroDivisionError:
+                print("No se puede dividir por cero... Intente de nuevo")
+            else:
+                historial.append(f"{dividendo} / {divisor} = {resultado}")
+                print(f"Resultado: {resultado}")
+                break
     def get_historial(historial):
         print(historial)
     main()
