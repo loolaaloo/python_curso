@@ -290,20 +290,35 @@ def ret_final():
                     dividir(historial)
                 case 5:
                     get_historial(historial)
-                case _:  
+                case 6:
+                    print("Adiós :D")
+                    break
+                case _:
                     print("opción inválida...")
     def suma(historial):
-        sumando_1 = int(input("Ingrese el primer sumando: "))
-        sumando_2 = int(input("Ingrese el segundo sumando: "))
-        resultado = sumando_1 + sumando_2
-        historial.append(f"{sumando_1}+{sumando_2} = {resultado}")
-        print(f"Resultado: {resultado}")
+        while True:
+            try:
+                sumando_1 = int(input("Ingrese el primer sumando: "))
+                sumando_2 = int(input("Ingrese el segundo sumando: "))
+            except ValueError:
+                print("Solo números... Intente de nuevo")
+            else:
+                resultado = sumando_1 + sumando_2
+                historial.append(f"{sumando_1}+{sumando_2} = {resultado}")
+                print(f"Resultado: {resultado}")
+                break
     def resta(historial):
-        minuendo = int(input("Ingrese el minuendo: "))
-        sustraendo = int(input("Ingrese el sustraendo: "))
-        resultado = minuendo - sustraendo
-        historial.append(f"{minuendo}-{sustraendo} = {resultado}")
-        print(f"Resultado: {resultado}")
+        while True:
+            try:
+                minuendo = int(input("Ingrese el minuendo: "))
+                sustraendo = int(input("Ingrese el sustraendo: "))
+            except ValueError:
+                print("Solo números... Intente de nuevo")
+            else:
+                resultado = minuendo - sustraendo
+                historial.append(f"{minuendo}-{sustraendo} = {resultado}")
+                print(f"Resultado: {resultado}")
+                break
     def multiplicar(historial):
         multiplicando = int(input("Ingrese el multiplicando: "))
         multiplicador = int(input("Ingrese el multiplicador: "))
