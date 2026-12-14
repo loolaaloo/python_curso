@@ -271,3 +271,48 @@ def main7_1():
             nombre = input("Elije un estudiante...")
             print(lista_alumnos.get(nombre, "este estudiante no está en la lista..."))
 #main7_1()
+
+#Reto final:
+def ret_final():
+    def main():
+        historial=[]
+        print("1) Sumar \n2) Restar\n3) Multiplicar \n4) Dividir \n5) Ver historial \n6) Salir")
+        opcion = int(input("Elija una opción: "))
+        match opcion:
+            case 1:
+                suma(historial)
+            case 2:
+                resta(historial)
+            case 3:
+                multiplicar(historial)
+            case 4:
+                dividir(historial)
+            case 5:
+                get_historial(historial)
+            case _:  
+                print("opción inválida...")
+    def suma(historial):
+        sumando_1 = int(input("Ingrese el primer sumando: "))
+        sumando_2 = int(input("Ingrese el segundo sumando: "))
+        resultado = sumando_1 + sumando_2
+        historial.append("")
+        print(f"Resultado: {resultado}")
+    def resta():
+        minuendo = int(input("Ingrese el minuendo: "))
+        sustraendo = int(input("Ingrese el sustraendo: "))
+        resultado = minuendo - sustraendo
+        print(f"Resultado: {resultado}")
+    def multiplicar():
+        multiplicando = int(input("Ingrese el multiplicando: "))
+        multiplicador = int(input("Ingrese el multiplicador: "))
+        resultado = multiplicando * multiplicador
+        print(f"Resultado: {resultado}")
+    def dividir():
+        dividendo = int(input("Ingrese el dividendo: "))
+        divisor = int(input("Ingrese el divisor: "))
+        resultado = dividendo / divisor
+        print(f"Resultado: {resultado}")
+    def get_historial(historial):
+        print(historial)
+    main()
+ret_final()
